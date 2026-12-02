@@ -20,13 +20,27 @@ interface GameChallengeModalProps extends ModalProps {
   cateData: ChallengeCategoryItemProps
   title: string
   score: number
+  author?: string | null
+  difficultyLevel?: string | null
   challengeId: number
   status?: SubmissionType
 }
 
 export const GameChallengeModal: FC<GameChallengeModalProps> = (props) => {
-  const { gameId, gameTitle, gameEnded, practiceMode, challengeId, cateData, status, title, score, ...modalProps } =
-    props
+  const {
+    gameId,
+    gameTitle,
+    gameEnded,
+    practiceMode,
+    challengeId,
+    cateData,
+    status,
+    title,
+    score,
+    author,
+    difficultyLevel,
+    ...modalProps
+  } = props
 
   const { data: challenge, mutate } = api.game.useGameGetChallenge(gameId, challengeId, {
     refreshInterval: 120 * 1000,
@@ -250,7 +264,7 @@ export const GameChallengeModal: FC<GameChallengeModalProps> = (props) => {
     <ChallengeModal
       {...modalProps}
       gameTitle={gameTitle}
-      challenge={challenge ?? { title, score }}
+      challenge={challenge ?? { title, score, author, difficultyLevel }}
       cateData={cateData}
       solved={(status !== SubmissionType.Unaccepted && status !== undefined) || solvedChallengeId === challengeId}
       flag={flag}

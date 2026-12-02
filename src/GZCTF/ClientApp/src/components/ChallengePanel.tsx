@@ -71,7 +71,7 @@ export const ChallengePanel: FC = () => {
       if (challenge?.id === id) return
 
       const chal = allChallenges.find((c) => c.id === id)
-      if (chal) {
+      if (chal && !chal.locked) {
         setChallenge(chal)
         setDetailOpened(true)
       }
@@ -243,12 +243,16 @@ export const ChallengePanel: FC = () => {
                   challenge={chal}
                   iconMap={iconMap}
                   colorMap={colorMap}
-                  onClick={() => {
-                    setChallenge(chal)
-                    setDetailOpened(true)
-                    // update hash after modal opened, so don't trigger useEffect
-                    window.location.hash = `#${chal.id}-${encodeURIComponent(chal.title?.replace(/ /g, '-') ?? '')}`
-                  }}
+                  onClick={
+                    chal.locked
+                      ? undefined
+                      : () => {
+                          setChallenge(chal)
+                          setDetailOpened(true)
+                          // update hash after modal opened, so don't trigger useEffect
+                          window.location.hash = `#${chal.id}-${encodeURIComponent(chal.title?.replace(/ /g, '-') ?? '')}`
+                        }
+                  }
                   solved={solved}
                   teamId={teamInfo?.rank?.id}
                 />
@@ -292,6 +296,8 @@ export const ChallengePanel: FC = () => {
           }
           title={challenge?.title ?? ''}
           score={challenge?.score ?? 0}
+          author={challenge?.author}
+          difficultyLevel={challenge?.difficultyLevel}
           challengeId={challenge.id}
         />
       )}

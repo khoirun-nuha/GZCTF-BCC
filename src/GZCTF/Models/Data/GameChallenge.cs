@@ -41,6 +41,18 @@ public class GameChallenge : Challenge
     public int Order { get; set; }
 
     /// <summary>
+    /// Challenge author
+    /// </summary>
+    [MaxLength(128)]
+    public string? Author { get; set; }
+
+    /// <summary>
+    /// Challenge difficulty label (Baby, Easy, Medium, Hard)
+    /// </summary>
+    [MaxLength(32)]
+    public string? DifficultyLevel { get; set; }
+
+    /// <summary>
     /// Current score of the challenge
     /// </summary>
     [NotMapped]
@@ -80,6 +92,10 @@ public class GameChallenge : Challenge
         FileName = model.FileName ?? FileName;
         DisableBloodBonus = model.DisableBloodBonus ?? DisableBloodBonus;
         Order = model.Order ?? Order;
+        if (model.Author is not null)
+            Author = string.IsNullOrWhiteSpace(model.Author) ? null : model.Author.Trim();
+        if (model.DifficultyLevel is not null)
+            DifficultyLevel = string.IsNullOrWhiteSpace(model.DifficultyLevel) ? null : model.DifficultyLevel.Trim();
         SubmissionLimit = model.SubmissionLimit ?? SubmissionLimit;
 
         // isEnabled should be updated alone

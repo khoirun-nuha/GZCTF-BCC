@@ -223,10 +223,11 @@ const GameInfoEdit: FC = () => {
         </>
       }
     >
-      <SimpleGrid cols={4}>
+      <SimpleGrid cols={3} verticalSpacing="md">
         <TextInput
           label={t('admin.content.games.info.title.label')}
           description={t('admin.content.games.info.title.description')}
+          styles={{ root: { display: 'flex', flexDirection: 'column', justifyContent: 'space-between' } }}
           disabled={disabled}
           value={game?.title}
           required
@@ -235,6 +236,7 @@ const GameInfoEdit: FC = () => {
         <NumberInput
           label={t('admin.content.games.info.member_limit.label')}
           description={t('admin.content.games.info.member_limit.description')}
+          styles={{ root: { display: 'flex', flexDirection: 'column', justifyContent: 'space-between' } }}
           disabled={disabled}
           min={0}
           required
@@ -248,6 +250,7 @@ const GameInfoEdit: FC = () => {
         <NumberInput
           label={t('admin.content.games.info.container_limit.label')}
           description={t('admin.content.games.info.container_limit.description')}
+          styles={{ root: { display: 'flex', flexDirection: 'column', justifyContent: 'space-between' } }}
           disabled={disabled}
           min={0}
           required
@@ -262,6 +265,7 @@ const GameInfoEdit: FC = () => {
           label={t('admin.content.games.info.invite_code.label')}
           description={t('admin.content.games.info.invite_code.description')}
           placeholder={t('admin.content.games.info.invite_code.placeholder')}
+          styles={{ root: { display: 'flex', flexDirection: 'column', justifyContent: 'space-between' } }}
           value={game?.inviteCode || ''}
           disabled={disabled}
           onChange={(e) => game && setGame({ ...game, inviteCode: e.target.value })}
@@ -276,6 +280,7 @@ const GameInfoEdit: FC = () => {
         />
         <DateTimePicker
           label={t('admin.content.games.info.start_time')}
+          styles={{ root: { display: 'flex', flexDirection: 'column', justifyContent: 'space-between' } }}
           size="sm"
           value={start.toDate()}
           valueFormat="L LT"
@@ -292,6 +297,7 @@ const GameInfoEdit: FC = () => {
         />
         <DateTimePicker
           label={t('admin.content.games.info.end_time')}
+          styles={{ root: { display: 'flex', flexDirection: 'column', justifyContent: 'space-between' } }}
           size="sm"
           disabled={disabled}
           minDate={start.toDate()}
@@ -304,6 +310,8 @@ const GameInfoEdit: FC = () => {
           error={end < start}
           required
         />
+      </SimpleGrid>
+      <SimpleGrid cols={3} my="xs">
         <Switch
           disabled={disabled}
           checked={game?.acceptWithoutReview ?? false}

@@ -371,6 +371,30 @@ public partial class ChallengeInfo
     /// </summary>
     [Required]
     public int Order { get; set; }
+
+    /// <summary>
+    /// Challenge author
+    /// </summary>
+    public string? Author { get; set; }
+
+    /// <summary>
+    /// Challenge difficulty label (Baby, Easy, Medium, Hard)
+    /// </summary>
+    public string? DifficultyLevel { get; set; }
+
+    /// <summary>
+    /// Whether the challenge is locked by sequential mode
+    /// </summary>
+    [NotMapped]
+    [MemoryPackIgnore]
+    public bool Locked { get; set; }
+
+    internal ChallengeInfo WithLocked(bool locked)
+    {
+        var clone = (ChallengeInfo)MemberwiseClone();
+        clone.Locked = locked;
+        return clone;
+    }
 }
 
 [MemoryPackable]

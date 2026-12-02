@@ -598,6 +598,14 @@ namespace GZCTF.Migrations
                         .HasColumnType("smallint")
                         .HasDefaultValue((byte)0);
 
+                    b.Property<string>("Author")
+                        .HasMaxLength(128)
+                        .HasColumnType("character varying(128)");
+
+                    b.Property<string>("DifficultyLevel")
+                        .HasMaxLength(32)
+                        .HasColumnType("character varying(32)");
+
                     b.Property<int>("Order")
                         .HasColumnType("integer");
 

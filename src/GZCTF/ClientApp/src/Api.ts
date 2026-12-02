@@ -1106,6 +1106,8 @@ export interface DivisionEditModel {
 
 /** Challenge detailed information (Edit) */
 export interface ChallengeEditDetailModel {
+  author?: string | null;
+  difficultyLevel?: string | null;
   /**
    * Challenge ID
    * @format int32
@@ -1295,6 +1297,8 @@ export interface ChallengeInfoModel {
 
 /** Challenge update information (Edit) */
 export interface ChallengeUpdateModel {
+  author?: string | null;
+  difficultyLevel?: string | null;
   /**
    * Challenge title
    * @minLength 1
@@ -1714,11 +1718,14 @@ export interface DivisionChallengeItem {
 }
 
 export interface ChallengeInfo {
+  author?: string | null;
+  difficultyLevel?: string | null;
   /**
    * Challenge ID
    * @format int32
    */
   id: number;
+  locked?: boolean;
   /**
    * Challenge title
    * @minLength 1
@@ -1982,6 +1989,8 @@ export interface TeamWithDetailedUserInfo {
 
 /** Challenge detailed information */
 export interface ChallengeDetailModel {
+  author?: string | null;
+  difficultyLevel?: string | null;
   /**
    * Challenge ID
    * @format int32

@@ -155,6 +155,12 @@ public class ChallengeEditDetailModel
     [Required]
     public double Difficulty { get; set; } = 3;
 
+    public string? Author { get; set; }
+
+    public string? DifficultyLevel { get; set; }
+
+    public int Order { get; set; }
+
     internal static ChallengeEditDetailModel FromChallenge(GameChallenge chal) =>
         new()
         {
@@ -177,6 +183,9 @@ public class ChallengeEditDetailModel
             OriginalScore = chal.OriginalScore,
             MinScoreRate = chal.MinScoreRate,
             Difficulty = chal.Difficulty,
+            Author = chal.Author,
+            DifficultyLevel = chal.DifficultyLevel,
+            Order = chal.Order,
             FileName = chal.FileName,
             Attachment = chal.Attachment,
             SubmissionLimit = chal.SubmissionLimit,

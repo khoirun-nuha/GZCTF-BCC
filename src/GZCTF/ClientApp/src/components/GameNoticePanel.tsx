@@ -15,6 +15,7 @@ import { OnceSWRConfig } from '@Hooks/useConfig'
 import api, { GameNotice, NoticeType } from '@Api'
 import misc from '@Styles/Misc.module.css'
 import typoClasses from '@Styles/Typography.module.css'
+import firstBloodSound from '../assets/firstblood.mp3'
 
 enum NoticeFilter {
   All = 'all',
@@ -127,6 +128,19 @@ export const GameNoticePanel: FC = () => {
             message: formatNotice(t, message),
             autoClose: 5000,
           })
+        }
+
+        if (message.type === NoticeType.FirstBlood) {
+          const teamName = message.values.at(0) ?? ''
+          const chalName = message.values.at(1) ?? ''
+          showNotification({
+            color: 'red',
+            title: '🩸 FIRST BLOOD!',
+            message: chalName ? `First Blood (${teamName}) — ${chalName}` : `First Blood (${teamName})`,
+            autoClose: 8000,
+          })
+          const audio = new Audio(firstBloodSound)
+          audio.play().catch((err) => console.warn('Audio autoplay blocked:', err))
         }
 
         update(new Date(message.time))

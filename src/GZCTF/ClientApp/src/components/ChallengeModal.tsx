@@ -1,4 +1,5 @@
 import {
+  Badge,
   Button,
   Divider,
   Group,
@@ -136,6 +137,21 @@ export const ChallengeModal: FC<ChallengeModalProps> = (props) => {
   const isContainer =
     challenge?.type === ChallengeType.StaticContainer || challenge?.type === ChallengeType.DynamicContainer
 
+  const diffColor = useMemo(() => {
+    switch (challenge?.difficultyLevel?.toLowerCase()) {
+      case 'baby':
+        return 'cyan'
+      case 'easy':
+        return 'teal'
+      case 'medium':
+        return 'yellow'
+      case 'hard':
+        return 'red'
+      default:
+        return 'gray'
+    }
+  }, [challenge?.difficultyLevel])
+
   const title = (
     <Stack gap="xs">
       <Group wrap="nowrap" w="100%" justify="space-between" gap="sm">
@@ -144,11 +160,21 @@ export const ChallengeModal: FC<ChallengeModalProps> = (props) => {
           <Title order={4} lineClamp={1}>
             {challenge?.title ?? ''}
           </Title>
+          {challenge?.difficultyLevel && (
+            <Badge size="sm" variant="light" color={diffColor} style={{ flexShrink: 0 }}>
+              {challenge.difficultyLevel}
+            </Badge>
+          )}
         </Group>
         <Text miw="6rem" fw="bold" ff="monospace" ta="right">
           {challenge?.score ?? 0} pts
         </Text>
       </Group>
+      {challenge?.author && (
+        <Text size="xs" c="dimmed">
+          Author: {challenge.author}
+        </Text>
+      )}
       <Divider size="md" color={cateData?.color} />
     </Stack>
   )

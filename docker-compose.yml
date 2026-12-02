@@ -31,6 +31,8 @@ services:
       dockerfile: GZCTF/Dockerfile.standalone
     ports:
       - "${GZCTF_PORT:-8080}:8080"
+    group_add:
+      - "973"
     environment:
       ASPNETCORE_ENVIRONMENT: Production
       ASPNETCORE_URLS: http://+:8080
@@ -45,6 +47,7 @@ services:
       ADMIN_PASSWORD: ${ADMIN_PASSWORD:-}
     volumes:
       - gzctf_files:/app/files
+      - /var/run/docker.sock:/var/run/docker.sock
     depends_on:
       postgres:
         condition: service_healthy
@@ -54,5 +57,11 @@ services:
 
 volumes:
   postgres_data:
+    name: gzctf-itfair_postgres_data
+    external: true
   redis_data:
+    name: gzctf-itfair_redis_data
+    external: true
   gzctf_files:
+    name: gzctf-itfair_gzctf_files
+    external: true

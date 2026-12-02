@@ -62,6 +62,16 @@ public class ChallengeDetailModel
     /// </summary>
     public DateTimeOffset? Deadline { get; set; }
 
+    /// <summary>
+    /// Challenge author
+    /// </summary>
+    public string? Author { get; set; }
+
+    /// <summary>
+    /// Challenge difficulty label (Baby, Easy, Medium, Hard)
+    /// </summary>
+    public string? DifficultyLevel { get; set; }
+
     internal static ChallengeDetailModel FromInstance(GameInstance gameInstance, int attemptCount,
         ChallengeInfo? scoreboardChallenge = null) =>
         new()
@@ -75,6 +85,8 @@ public class ChallengeDetailModel
             Type = gameInstance.Challenge.Type,
             Limit = gameInstance.Challenge.SubmissionLimit,
             Deadline = gameInstance.Challenge.DeadlineUtc,
+            Author = gameInstance.Challenge.Author,
+            DifficultyLevel = gameInstance.Challenge.DifficultyLevel,
             Attempts = attemptCount,
             Context = new()
             {

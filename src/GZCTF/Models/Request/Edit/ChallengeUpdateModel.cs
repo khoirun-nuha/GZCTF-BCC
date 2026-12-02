@@ -111,6 +111,18 @@ public class ChallengeUpdateModel
     public int? Order { get; set; }
 
     /// <summary>
+    /// Challenge author
+    /// </summary>
+    [MaxLength(128)]
+    public string? Author { get; set; }
+
+    /// <summary>
+    /// Challenge difficulty label (Baby, Easy, Medium, Hard)
+    /// </summary>
+    [MaxLength(32)]
+    public string? DifficultyLevel { get; set; }
+
+    /// <summary>
     /// Initial score
     /// </summary>
     public int? OriginalScore { get; set; }

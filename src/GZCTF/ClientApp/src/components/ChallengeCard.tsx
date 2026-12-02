@@ -1,4 +1,5 @@
 import {
+  Badge,
   Box,
   Card,
   Center,
@@ -12,12 +13,12 @@ import {
   alpha,
   useMantineTheme,
 } from '@mantine/core'
-import { mdiFlag } from '@mdi/js'
+import { mdiFlag, mdiLock } from '@mdi/js'
 import { Icon } from '@mdi/react'
 import cx from 'clsx'
 import dayjs from 'dayjs'
 import { FC, useMemo } from 'react'
-import { Trans } from 'react-i18next'
+import { Trans, useTranslation } from 'react-i18next'
 import { ScrollingText } from '@Components/ScrollingText'
 import { useLanguage } from '@Utils/I18n'
 import { BloodsTypes, PartialIconProps, useChallengeCategoryLabelMap } from '@Utils/Shared'
@@ -40,6 +41,7 @@ export const ChallengeCard: FC<ChallengeCardProps> = (props: ChallengeCardProps)
   const cateData = challengeCategoryLabelMap.get(challenge.category!)
   const theme = useMantineTheme()
   const { locale } = useLanguage()
+  const { t } = useTranslation()
 
   const isFaded = useMemo(() => {
     if (!challenge.deadline) return false
@@ -47,23 +49,56 @@ export const ChallengeCard: FC<ChallengeCardProps> = (props: ChallengeCardProps)
     return dayjs().isAfter(dayjs(challenge.deadline))
   }, [challenge.deadline])
 
+  const diffColor = useMemo(() => {
+    switch (challenge.difficultyLevel?.toLowerCase()) {
+      case 'baby':
+        return 'cyan'
+      case 'easy':
+        return 'teal'
+      case 'medium':
+        return 'yellow'
+      case 'hard':
+        return 'red'
+      default:
+        return 'gray'
+    }
+  }, [challenge.difficultyLevel])
+
   return (
     <Card
-      onClick={onClick}
+      onClick={challenge.locked ? undefined : onClick}
       shadow="sm"
-      className={cx(misc.hoverCard, classes.root)}
+      className={cx(!challenge.locked && misc.hoverCard, classes.root)}
       data-faded={solved || isFaded || undefined}
+      data-locked={challenge.locked || undefined}
       data-no-move
     >
       <Stack gap="xs" pos="relative" style={{ zIndex: 99 }}>
-        <Group h="30px" wrap="nowrap" justify="space-between" gap={2}>
+        <Group h="30px" wrap="nowrap" justify="space-between" gap={4}>
           <ScrollingText text={challenge.title || ''} size="lg" />
+          {challenge.difficultyLevel && (
+            <Badge size="xs" variant="light" color={diffColor} style={{ flexShrink: 0 }}>
+              {challenge.difficultyLevel}
+            </Badge>
+          )}
         </Group>
         <Divider size="sm" color={cateData?.color} />
-        <Group wrap="nowrap" justify="space-between" align="center" gap={2}>
-          <Text ta="center" fw="bold" fz="lg" ff="monospace">
-            {challenge.score}&nbsp;pts
+        {challenge.author && (
+          <Text size="xs" c="dimmed" lineClamp={1} mt={-6}>
+            by {challenge.author}
           </Text>
+        )}
+        <Group wrap="nowrap" justify="space-between" align="center" gap={2}>
+          <Group gap="xs" align="baseline" wrap="nowrap">
+            <Text ta="center" fw="bold" fz="lg" ff="monospace">
+              {challenge.score}&nbsp;pts
+            </Text>
+            {challenge.locked && (
+              <Text fz="xs" fw={600} c="dimmed">
+                {t('challenge.content.locked', { defaultValue: 'Terkunci' })}
+              </Text>
+            )}
+          </Group>
           <Stack gap="xs">
             <Title order={6} ta="center" mt={`calc(${theme.spacing.xs} / 2)`}>
               <Trans
@@ -125,6 +160,11 @@ export const ChallengeCard: FC<ChallengeCardProps> = (props: ChallengeCardProps)
           color={alpha(theme.colors[cateData?.color][7], 0.3)}
           className={classes.icon}
         />
+      )}
+      {challenge.locked && (
+        <Center className={classes.lockOverlay}>
+          <Icon size={1.8} path={mdiLock} />
+        </Center>
       )}
       {solved && (
         <Center className={classes.flag}>

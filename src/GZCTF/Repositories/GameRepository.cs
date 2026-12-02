@@ -360,7 +360,9 @@ public class GameRepository(
                         SolvedCount = 0,
                         DeadlineUtc = c.DeadlineUtc,
                         DisableBloodBonus = c.DisableBloodBonus,
-                        Order = c.Order
+                        Order = c.Order,
+                        Author = c.Author,
+                        DifficultyLevel = c.DifficultyLevel
                     }
                 ))
                 .ToDictionaryAsync(c => c.Id, c => c, token);

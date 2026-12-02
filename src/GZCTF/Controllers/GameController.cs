@@ -1487,7 +1487,7 @@ public class GameController(
         var res = new Dictionary<ChallengeCategory, IEnumerable<ChallengeInfo>>();
         foreach ((var cat, var chs) in challenges)
         {
-            var infos = chs.Where(c => unlockedIds.Contains(c.Id)).ToArray();
+            var infos = chs.Select(c => c.WithLocked(!unlockedIds.Contains(c.Id))).ToArray();
             if (infos.Length > 0)
                 res[cat] = infos;
         }

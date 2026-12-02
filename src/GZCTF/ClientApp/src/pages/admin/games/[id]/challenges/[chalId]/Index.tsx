@@ -91,6 +91,8 @@ const GameChallengeEdit: FC = () => {
     try {
       const res = await api.edit.editUpdateGameChallenge(numId, numCId, {
         ...challenge,
+        author: challenge.author ?? '',
+        difficultyLevel: challenge.difficultyLevel ?? '',
         deadlineUtc: deadline ? deadline.valueOf() : 0,
         isEnabled: undefined,
       })
@@ -447,18 +449,36 @@ const GameChallengeEdit: FC = () => {
             </Stack>
           </Grid.Col>
           <Grid.Col span={1}>
-            <NumberInput
-              label={t('admin.content.games.challenges.order.label')}
-              description={t('admin.content.games.challenges.order.description')}
-              min={0}
-              disabled={disabled}
-              value={challengeInfo?.order ?? 0}
-              onChange={(e) => {
-                const number = getInputNumber(e)
-                if (isNaN(number)) return
-                setChallengeInfo({ ...challengeInfo, order: number })
-              }}
-            />
+            <Stack gap="sm">
+              <NumberInput
+                label={t('admin.content.games.challenges.order.label')}
+                description={t('admin.content.games.challenges.order.description')}
+                min={0}
+                disabled={disabled}
+                value={challengeInfo?.order ?? 0}
+                onChange={(e) => {
+                  const number = getInputNumber(e)
+                  if (isNaN(number)) return
+                  setChallengeInfo({ ...challengeInfo, order: number })
+                }}
+              />
+              <Select
+                label="Difficulty"
+                placeholder="Pilih tingkat kesulitan"
+                clearable
+                disabled={disabled}
+                value={challengeInfo?.difficultyLevel ?? null}
+                data={['Baby', 'Easy', 'Medium', 'Hard']}
+                onChange={(val) => setChallengeInfo({ ...challengeInfo, difficultyLevel: val ?? '' })}
+              />
+              <TextInput
+                label="Author"
+                placeholder="Nama author soal"
+                disabled={disabled}
+                value={challengeInfo?.author ?? ''}
+                onChange={(e) => setChallengeInfo({ ...challengeInfo, author: e.target.value })}
+              />
+            </Stack>
           </Grid.Col>
           <Grid.Col span={1}>
             <ScoreFunc
