@@ -29,7 +29,11 @@ const GameChallengeEdit: FC = () => {
 
   const { challenges, mutate } = useEditChallenges(numId)
 
-  const filteredChallenges = category && challenges ? challenges?.filter((c) => c.category === category) : challenges
+  const filteredChallenges = (
+    category && challenges ? challenges?.filter((c) => c.category === category) : challenges
+  )
+    ?.slice()
+    .sort((a, b) => (a.id ?? 0) - (b.id ?? 0))
 
   const modals = useModals()
 

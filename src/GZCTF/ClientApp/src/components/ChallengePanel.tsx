@@ -47,11 +47,13 @@ export const ChallengePanel: FC = () => {
     getInitialValueInEffect: false,
   })
 
-  const allChallenges = Object.values(challenges ?? {}).flat()
+  const allChallenges = Object.values(challenges ?? {})
+    .flat()
+    .sort((a, b) => a.id - b.id)
 
   const currentChallenges =
     challenges &&
-    (activeTab !== 'All' ? (challenges[activeTab] ?? []) : allChallenges).filter(
+    (activeTab !== 'All' ? [...(challenges[activeTab] ?? [])].sort((a, b) => a.id - b.id) : allChallenges).filter(
       (chal) =>
         !hideSolved || (teamInfo && teamInfo.rank?.solvedChallenges?.find((c) => c.id === chal.id)) === undefined
     )

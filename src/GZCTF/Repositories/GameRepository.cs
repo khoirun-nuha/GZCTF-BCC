@@ -341,9 +341,7 @@ public class GameRepository(
                 .AsNoTracking()
                 .IgnoreAutoIncludes()
                 .Where(c => c.GameId == game.Id && c.IsEnabled)
-                .OrderBy(c => c.Category)
-                .ThenBy(c => c.Order)
-                .ThenBy(c => c.Title)
+                .OrderBy(c => c.Id)
                 .Select(c => new ChallengeRecord
                 (
                     c.Id,
