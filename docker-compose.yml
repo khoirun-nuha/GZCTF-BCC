@@ -40,6 +40,7 @@ services:
       GZCTF_ConnectionStrings__Database: "Host=postgres;Port=5432;Database=gzctf;Username=gzctf;Password=${POSTGRES_PASSWORD:-gzctf_password}"
       GZCTF_ConnectionStrings__RedisCache: "redis:6379"
       GZCTF_ConnectionStrings__Storage: "disk://path=./files"
+      GZCTF_ContainerProvider__PublicEntry: "nuha.merak.web.id"
       GZCTF_GlobalConfig__Title: ${GZCTF_TITLE:-GZ::CTF}
       GZCTF_GlobalConfig__Slogan: ${GZCTF_SLOGAN:-Hack for fun not for profit}
       GZCTF_AccountPolicy__AllowRegister: ${GZCTF_ALLOW_REGISTER:-true}

@@ -11,11 +11,13 @@ import { Empty } from '@Components/Empty'
 import { InlineMarkdown } from '@Components/MarkdownRenderer'
 import { useLanguage } from '@Utils/I18n'
 import { NoticTypeIconMap } from '@Utils/Shared'
+import { playFirstBlood } from '@Utils/Sound'
 import { OnceSWRConfig } from '@Hooks/useConfig'
-import api, { GameNotice, NoticeType } from '@Api'
+import { useGameTeamInfo } from '@Hooks/useGame'
+import { useUserRole } from '@Hooks/useUser'
+import api, { GameNotice, NoticeType, Role } from '@Api'
 import misc from '@Styles/Misc.module.css'
 import typoClasses from '@Styles/Typography.module.css'
-import firstBloodSound from '../assets/firstblood.mp3'
 
 enum NoticeFilter {
   All = 'all',
@@ -93,6 +95,13 @@ export const GameNoticePanel: FC = () => {
   const { t } = useTranslation()
   const { locale } = useLanguage()
   const theme = useMantineTheme()
+  const { role } = useUserRole()
+  const { teamInfo } = useGameTeamInfo(numId)
+
+  const isAdminRef = useRef(false)
+  const teamNameRef = useRef('')
+  isAdminRef.current = role === Role.Admin || role === Role.Monitor
+  teamNameRef.current = teamInfo?.rank?.name ?? ''
 
   const { data: notices } = api.game.useGameNotices(numId, {}, OnceSWRConfig)
 
@@ -139,8 +148,11 @@ export const GameNoticePanel: FC = () => {
             message: chalName ? `First Blood (${teamName}) — ${chalName}` : `First Blood (${teamName})`,
             autoClose: 8000,
           })
-          const audio = new Audio(firstBloodSound)
-          audio.play().catch((err) => console.warn('Audio autoplay blocked:', err))
+          const myTeam = teamNameRef.current
+          const isMyTeam = !!myTeam && myTeam.toLowerCase() === teamName.toLowerCase()
+          if (isAdminRef.current || isMyTeam) {
+            playFirstBlood(chalName)
+          }
         }
 
         update(new Date(message.time))

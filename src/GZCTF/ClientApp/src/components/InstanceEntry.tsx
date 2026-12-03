@@ -164,7 +164,23 @@ export const InstanceEntry: FC<InstanceEntryProps> = (props) => {
   const entryIsWss = isPlatformProxy && !useLocal
 
   const onCopyEntry = () => {
-    clipBoard.copy(entry)
+    if (navigator.clipboard && window.isSecureContext) {
+      clipBoard.copy(entry)
+    } else {
+      const textArea = document.createElement('textarea')
+      textArea.value = entry
+      textArea.style.position = 'fixed'
+      textArea.style.left = '-9999px'
+      textArea.style.top = '0'
+      document.body.appendChild(textArea)
+      textArea.focus()
+      textArea.select()
+      try {
+        document.execCommand('copy')
+      } finally {
+        document.body.removeChild(textArea)
+      }
+    }
 
     showNotification({
       color: 'teal',

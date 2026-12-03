@@ -9,7 +9,9 @@ import { ChallengeModal } from '@Components/ChallengeModal'
 import { encryptApiData } from '@Utils/Crypto'
 import { showErrorMsg } from '@Utils/Shared'
 import { ChallengeCategoryItemProps } from '@Utils/Shared'
+import { playCorrect, playFirstBlood, playWrong, wasRecentFirstBlood } from '@Utils/Sound'
 import { useConfig } from '@Hooks/useConfig'
+import { useGameScoreboard, useGameTeamInfo } from '@Hooks/useGame'
 import api, { AnswerResult, ChallengeType, SubmissionType } from '@Api'
 
 interface GameChallengeModalProps extends ModalProps {
@@ -47,6 +49,8 @@ export const GameChallengeModal: FC<GameChallengeModalProps> = (props) => {
   })
 
   const { config } = useConfig()
+  const { mutate: mutateTeamInfo } = useGameTeamInfo(gameId)
+  const { mutate: mutateScoreboard } = useGameScoreboard(gameId)
   const { t } = useTranslation()
 
   const wrongFlagHints = t('challenge.content.wrong_flag_hints', {
@@ -190,9 +194,11 @@ export const GameChallengeModal: FC<GameChallengeModalProps> = (props) => {
   useEffect(() => {
     if (!submitId) return
 
-    const polling = setInterval(async () => {
+    let active = true
+    const checkStatus = async () => {
       try {
         const res = await api.game.gameStatus(gameId, challengeId, submitId)
+        if (!active) return
         if (res.data !== AnswerResult.FlagSubmitted) {
           setDisabled(false)
           setFlag('')
@@ -200,14 +206,22 @@ export const GameChallengeModal: FC<GameChallengeModalProps> = (props) => {
           clearInterval(polling)
         }
       } catch (err) {
+        if (!active) return
         setDisabled(false)
         setFlag('')
         showErrorMsg(err, t)
         clearInterval(polling)
       }
-    }, 500)
+    }
 
-    return () => clearInterval(polling)
+    const immediate = setTimeout(checkStatus, 80)
+    const polling = setInterval(checkStatus, 150)
+
+    return () => {
+      active = false
+      clearTimeout(immediate)
+      clearInterval(polling)
+    }
   }, [submitId])
 
   useEffect(() => {
@@ -233,9 +247,25 @@ export const GameChallengeModal: FC<GameChallengeModalProps> = (props) => {
         autoClose: 8000,
         loading: false,
       })
+      const updatedTeamInfo = await mutateTeamInfo()
+      mutateScoreboard()
+      const solvedItem = updatedTeamInfo?.rank?.solvedChallenges?.find((c) => c.id === challengeId)
+      const isFirstBlood = solvedItem?.type === SubmissionType.FirstBlood || wasRecentFirstBlood(title)
+      if (isFirstBlood) {
+        playFirstBlood(title)
+      } else if (solvedItem?.type && solvedItem.type !== SubmissionType.Unaccepted) {
+        playCorrect()
+      } else {
+        setTimeout(() => {
+          if (!wasRecentFirstBlood(title)) {
+            playCorrect()
+          }
+        }, 300)
+      }
       if (isDynamic && challenge.context?.instanceEntry) await requestDestroy()
       props.onClose()
     } else if (data === AnswerResult.WrongAnswer) {
+      playWrong()
       updateNotification({
         id: 'flag-submitted',
         color: 'red',

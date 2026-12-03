@@ -72,7 +72,7 @@ export const useGameScoreboard = (numId: number) => {
     mutate,
   } = api.game.useGameScoreboard(numId, {
     ...OnceSWRConfig,
-    refreshInterval: status === GameStatus.OnGoing ? 30 * 1000 : 0,
+    refreshInterval: status === GameStatus.OnGoing ? 5 * 1000 : 0,
   })
 
   return { scoreboard, error, mutate }
